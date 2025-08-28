@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitShop - Simple E-commerce</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        color: white;
+        padding: 20px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 10px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover {
+        color: #ffde7b;
+      }
+
+      .cart-icon {
+        position: relative;
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background-color: #ff6b6b;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: url("https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+          no-repeat center center/cover;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        color: white;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .hero-content {
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #6e8efb;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #5a7df9;
+        transform: translateY(-3px);
+      }
+
+      /* Products Section */
+      .products {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 32px;
+        color: #444;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-image {
+        height: 200px;
+        width: 100%;
+        background-color: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .product-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .product-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .product-price {
+        font-size: 22px;
+        font-weight: bold;
+        color: #6e8efb;
+        margin-bottom: 15px;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 10px;
+        background: #6e8efb;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s ease;
+      }
+
+      .add-to-cart:hover {
+        background: #5a7df9;
+      }
+
+      /* Cart Modal */
+      .cart-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 350px;
+        height: 100%;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .cart-modal.open {
+        transform: translateX(0);
+      }
+
+      .cart-header {
+        padding: 20px;
+        background: #6e8efb;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .close-cart {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .cart-items {
+        padding: 20px;
+      }
+
+      .cart-item {
+        display: flex;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-item-image {
+        width: 80px;
+        height: 80px;
+        background: #f5f5f5;
+        margin-right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cart-item-info {
+        flex-grow: 1;
+      }
+
+      .cart-item-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .cart-item-price {
+        color: #6e8efb;
+        font-weight: bold;
+      }
+
+      .cart-item-remove {
+        color: #ff6b6b;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .cart-total {
+        padding: 20px;
+        background: #f8f9fa;
+        font-size: 20px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .checkout-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #6e8efb;
+        color: white;
+        border: none;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .checkout-btn:hover {
+        background: #5a7df9;
+      }
+
+      /* Overlay */
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+      }
+
+      /* Footer */
+      footer {
+        background: #333;
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        list-style: none;
+        margin-bottom: 20px;
+      }
+
+      .footer-links li {
+        margin: 0 15px;
+      }
+
+      .footer-links a {
+        color: #ddd;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: #6e8efb;
+      }
+
+      .copyright {
+        color: #999;
+        font-size: 14px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 20px;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .hero p {
+          font-size: 18px;
+        }
+
+        .cart-modal {
+          width: 300px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 28px;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .cart-modal {
+          width: 100%;
+        }
+
+        .footer-links {
+          flex-direction: column;
+        }
+
+        .footer-links li {
+          margin: 10px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <i class="fas fa-code-branch"></i>
+          <span>GitShop</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li>
+              <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to GitShop</h1>
+        <p>Your one-stop destination for all your shopping needs</p>
+        <a href="#" class="btn">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- here need to add product details -->
+    <section class="products">
+      <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid">
+          <!-- Product 1 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/6e8efb/ffffff?text=Smartphone"
+                alt="Smartphone"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Premium Smartphone</h3>
+              <p class="product-price">$599.99</p>
+              <button
+                class="add-to-cart"
+                data-id="1"
+                data-name="Premium Smartphone"
+                data-price="599.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/a777e3/ffffff?text=Laptop"
+                alt="Laptop"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Ultrabook Laptop</h3>
+              <p class="product-price">$1299.99</p>
+              <button
+                class="add-to-cart"
+                data-id="2"
+                data-name="Ultrabook Laptop"
+                data-price="1299.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/ffce54/ffffff?text=Headphones"
+                alt="Headphones"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Wireless Headphones</h3>
+              <p class="product-price">$199.99</p>
+              <button
+                class="add-to-cart"
+                data-id="3"
+                data-name="Wireless Headphones"
+                data-price="199.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/ff6b6b/ffffff?text=Smartwatch"
+                alt="Smartwatch"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Fitness Smartwatch</h3>
+              <p class="product-price">$249.99</p>
+              <button
+                class="add-to-cart"
+                data-id="4"
+                data-name="Fitness Smartwatch"
+                data-price="249.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/4fc1e9/ffffff?text=Tablet"
+                alt="Tablet"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Digital Tablet</h3>
+              <p class="product-price">$399.99</p>
+              <button
+                class="add-to-cart"
+                data-id="5"
+                data-name="Digital Tablet"
+                data-price="399.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="https://via.placeholder.com/250x200/ac92ec/ffffff?text=Speaker"
+                alt="Speaker"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Bluetooth Speaker</h3>
+              <p class="product-price">$129.99</p>
+              <button
+                class="add-to-cart"
+                data-id="6"
+                data-name="Bluetooth Speaker"
+                data-price="129.99"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" id="closeCart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be added here dynamically -->
+        <p class="empty-cart-message">Your cart is empty</p>
+      </div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo">
+          <i class="fas fa-code-branch"></i> GitShop
+        </div>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+        <p class="copyright">&copy; 2023 GitShop. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // DOM Elements
+      const cartIcon = document.getElementById("cartIcon");
+      const cartModal = document.getElementById("cartModal");
+      const overlay = document.getElementById("overlay");
+      const closeCart = document.getElementById("closeCart");
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      const addToCartButtons = document.querySelectorAll(".add-to-cart");
+      const cartCount = document.querySelector(".cart-count");
+
+      // Cart Data
+      let cart = [];
+      let totalAmount = 0;
+
+      // Event Listeners
+      cartIcon.addEventListener("click", openCart);
+      closeCart.addEventListener("click", closeCartModal);
+      overlay.addEventListener("click", closeCartModal);
+
+      // Add to Cart functionality
+      addToCartButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.getAttribute("data-id");
+          const name = button.getAttribute("data-name");
+          const price = parseFloat(button.getAttribute("data-price"));
+
+          addToCart(id, name, price);
+          updateCartUI();
+        });
+      });
+
+      // Functions
+      function openCart() {
+        cartModal.classList.add("open");
+        overlay.style.display = "block";
+        setTimeout(() => {
+          overlay.style.opacity = "1";
+        }, 10);
+      }
+
+      function closeCartModal() {
+        cartModal.classList.remove("open");
+        overlay.style.opacity = "0";
+        setTimeout(() => {
+          overlay.style.display = "none";
+        }, 300);
+      }
+
+      function addToCart(id, name, price) {
+        // Check if product already in cart
+        const existingProduct = cart.find((item) => item.id === id);
+
+        if (existingProduct) {
+          existingProduct.quantity += 1;
+        } else {
+          cart.push({
+            id,
+            name,
+            price,
+            quantity: 1,
+          });
+        }
+
+        // Show notification
+        showNotification(`${name} added to cart!`);
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((item) => item.id !== id);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        // Update cart count
+        const totalItems = cart.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+        cartCount.textContent = totalItems;
+
+        // Clear cart items
+        cartItems.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            '<p class="empty-cart-message">Your cart is empty</p>';
+          cartTotal.textContent = "$0.00";
+          return;
+        }
+
+        // Calculate total and create cart items
+        totalAmount = 0;
+
+        cart.forEach((item) => {
+          totalAmount += item.price * item.quantity;
+
+          const cartItemElement = document.createElement("div");
+          cartItemElement.classList.add("cart-item");
+          cartItemElement.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="https://via.placeholder.com/80x80/6e8efb/ffffff?text=Product" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-price">$${item.price} x ${item.quantity}</p>
+                        <button class="cart-item-remove" data-id="${item.id}">Remove</button>
+                    </div>
+                `;
+
+          cartItems.appendChild(cartItemElement);
+
+          // Add event listener to remove button
+          const removeButton =
+            cartItemElement.querySelector(".cart-item-remove");
+          removeButton.addEventListener("click", () => removeFromCart(item.id));
+        });
+
+        // Update total
+        cartTotal.textContent = `$${totalAmount.toFixed(2)}`;
+      }
+
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.style.position = "fixed";
+        notification.style.bottom = "20px";
+        notification.style.right = "20px";
+        notification.style.backgroundColor = "#6e8efb";
+        notification.style.color = "white";
+        notification.style.padding = "10px 20px";
+        notification.style.borderRadius = "5px";
+        notification.style.boxShadow = "0 3px 10px rgba(0, 0, 0, 0.2)";
+        notification.style.zIndex = "1000";
+        notification.textContent = message;
+
+        document.body.appendChild(notification);
+
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+          notification.style.opacity = "0";
+          notification.style.transition = "opacity 0.5s";
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 500);
+        }, 3000);
+      }
+
+      // Initialize cart UI
+      updateCartUI();
+    </script>
+  </body>
+</html>
